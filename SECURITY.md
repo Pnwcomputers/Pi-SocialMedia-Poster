@@ -13,7 +13,7 @@ If you discover a security vulnerability within this project, please **do not** 
 
 ### Reporting Process
 1. **Private Disclosure:** Email **pnwcomputers@pm.me** with the subject `Security: Pi-SocialMedia-Poster - <short summary>`. Include the commit you tested, your Raspberry Pi model and OS, how the dashboard is exposed (local only, Tailscale, port forwarding), and steps to reproduce. Do not send your `.env` file, API tokens or account passwords.
-2. **Response Time:** You can expect an acknowledgment of your report within **48 hours**.
+2. **Response Time:** This project is maintained by one person at Pacific Northwest Computers. Reports are read and handled as quickly as possible, but there is no guaranteed response time.
 3. **Coordinated Disclosure:** We will work with you to fix the issue and release a patch. We request that you wait until a patch is released before discussing the vulnerability publicly.
 
 ---
