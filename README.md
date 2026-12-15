@@ -744,7 +744,7 @@ sudo systemctl restart social-poster
 | `README.md` | This guide — full setup, hardware, credentials, and maintenance |
 | [`changelog.md`](changelog.md) | Version history and list of changes per release |
 | [`contributing.md`](contributing.md) | How to add new platform connectors and submit pull requests |
-| [`security.md`](security.md) | Vulnerability reporting policy and self-hosting security notes |
+| [`SECURITY.md`](SECURITY.md) | Vulnerability reporting policy and self-hosting security notes |
 | [`LICENSE`](LICENSE) | MIT License |
 | [`.gitignore`](.gitignore) | Excludes `.env`, `venv/`, databases, uploads, logs, and OS/IDE files |
 | `.env` | Your local credentials — **never committed**, excluded by `.gitignore` |
