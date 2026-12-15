@@ -12,7 +12,7 @@ This document outlines the security procedures for the **Pi-SocialMedia-Poster**
 If you discover a security vulnerability within this project, please **do not** open a public GitHub issue. Publicly disclosing a vulnerability can put other users' hardware and social media accounts at risk.
 
 ### Reporting Process
-1. **Private Disclosure:** Please report vulnerabilities via [GitHub Private Vulnerability Reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-fixing-security-vulnerabilities/privately-reporting-a-security-vulnerability) on this repository.
+1. **Private Disclosure:** Email **pnwcomputers@pm.me** with the subject `Security: Pi-SocialMedia-Poster - <short summary>`. Include the commit you tested, your Raspberry Pi model and OS, how the dashboard is exposed (local only, Tailscale, port forwarding), and steps to reproduce. Do not send your `.env` file, API tokens or account passwords.
 2. **Response Time:** You can expect an acknowledgment of your report within **48 hours**.
 3. **Coordinated Disclosure:** We will work with you to fix the issue and release a patch. We request that you wait until a patch is released before discussing the vulnerability publicly.
 
@@ -57,18 +57,20 @@ Because this application handles sensitive API tokens and is often exposed to th
 ### Preventing "Flood" Loops
 Security also involves system stability. To prevent the application from self-denial-of-service (DoS) via database flooding:
 1. **Never delete a post** directly from the database while the service is active.
-2. Use the **[Flood Post Remediation Guide](flood_remediation.md)** if you notice high CPU usage.
+2. Use the **[Flood Post Remediation Guide](troubleshooting/flood_remediation.md)** if you notice high CPU usage.
 3. Keep **Dry Run** enabled (`DRY_RUN=true`) when testing new features or large batches.
 
 ---
 
 ## 📦 Supported Versions
 
+There are no tagged releases yet.
+
 | Version | Supported          |
 | ------- | ------------------ |
-| v1.1.x  | ✅ YES             |
-| v1.0.x  | ❌ NO (Upgrade)    |
-| < v1.0  | ❌ NO              |
+| `main` branch  | ✅ YES             |
+| Older commits  | ❌ NO (update to `main` and re-test) |
+| Forks and modified copies | ❌ NO |
 
 ---
 
