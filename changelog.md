@@ -83,10 +83,4 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Planned
-- Instagram connector (pending Meta Business account link)
-- LinkedIn Company Page posting (pending Marketing Developer Platform approval)
-- Scheduled posts UI
-- Post templates for recurring content formats
-- Grafana dashboard over the SQLite event log
-- Facebook token expiry monitoring
-- Multi-account support per platform
+- See [ROADMAP.md](ROADMAP.md)

@@ -15,6 +15,8 @@
 
 ---
 
+Where the project stands and what's next: [ROADMAP.md](ROADMAP.md) and [TODO.md](TODO.md).
+
 A self-hosted social media cross-posting hub built on a Raspberry Pi 5. Publish simultaneously to Mastodon, Bluesky, Telegram, LinkedIn, and Facebook from a single web dashboard. Supports per-platform auto-formatting, hashtags, web links, image uploads, dry-run testing, retry queue with exponential backoff, and full event logging. All running on your own hardware with no third-party service required!
 
 ---
@@ -718,12 +720,7 @@ sudo systemctl restart social-poster
 
 ## Pending / Future
 
-- **Instagram** — requires Instagram Business account properly linked to Facebook Page via Meta Business Suite
-- **LinkedIn Company Page** — requires Marketing Developer Platform approval (submit request in LinkedIn Developer Portal)
-- **Scheduled posts UI** — `scheduled_at` field exists in the database schema, UI not yet built
-- **Post templates** — for recurring content formats
-- **Grafana dashboard** — SQLite datasource over the `post_events` table
-- **Facebook token expiry monitoring**
+See [ROADMAP.md](ROADMAP.md) for the plan and [TODO.md](TODO.md) for the next steps.
 
 ---
 
