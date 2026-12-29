@@ -1,0 +1,30 @@
+name: Checks
+
+# tests/test_verification.py is not run here yet. It needs a live server on
+# localhost:8080 with web addresses this code doesn't have. See TODO.md, POST-05.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Python syntax and roadmap layout
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Every Python file compiles
+        run: python -m compileall -q app tests .github/scripts
+      - name: Check ROADMAP.md and TODO.md
+        run: python .github/scripts/check_roadmap.py
