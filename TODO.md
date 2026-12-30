@@ -27,16 +27,6 @@ In this repository, never contact a real social network, even in a test. Use sta
 - **Done when:** the choice is written in ROADMAP.md, and POST-03 to POST-09 are checked against the chosen code and marked with what they still need.
 - **Issue:** none yet
 
-### POST-02: The example settings file can be used as it is
-
-- **Milestone:** M1
-- **Needs:** nothing
-- **From:** review of Dec 29
-- **Why:** `.env.example` has a comment after a value: `DRY_RUN=true   # set to false to post live`. The service file in the README loads `.env` through systemd, which only treats a `#` at the start of a line as a comment, so the comment would become part of the value.
-- **Where:** `.env.example`
-- **Done when:** no line in `.env.example` has a comment after a value, the note sits on its own line above, and every setting name and value is otherwise unchanged.
-- **Issue:** none yet
-
 ### POST-03: The app starts from a fresh clone
 
 - **Milestone:** M1
@@ -119,4 +109,5 @@ In this repository, never contact a real social network, even in a test. Use sta
 
 ## Done
 
+- POST-02: No line in `.env.example` has a comment after a value (Dec 29, 2026)
 - POST-00: Roadmap, to-do list and a first automatic check (Dec 29, 2026)
