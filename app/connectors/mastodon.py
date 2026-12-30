@@ -3,6 +3,7 @@ from typing import List, Optional
 from .base import BaseConnector
 from ..schemas import PostResult
 from ..config import settings
+from ..media import media_file
 from ..formatters.mastodon import MastodonFormatter
 
 class MastodonConnector(BaseConnector):
@@ -36,6 +37,12 @@ class MastodonConnector(BaseConnector):
 
     async def post(self, content: str, media_urls: Optional[List[str]] = None) -> PostResult:
         """Publish a status with the given parameters."""
+        try:
+            files_to_attach = [media_file(name, settings.media_upload_dir) for name in media_urls or []]
+        except ValueError as e:
+            # Nothing was sent yet: a post without its picture is not what was asked for
+            return PostResult(platform=self.platform_name, success=False, error_message=str(e))
+
         # Apply platform-specific formatting rules
         formatted_content = self.formatter.format_post(content)
         
@@ -45,21 +52,20 @@ class MastodonConnector(BaseConnector):
         media_ids = []
         
         async with httpx.AsyncClient() as client:
-            if media_urls:
-                for file_path in media_urls:
-                    try:
-                        # Open the file in binary mode and include it in the POST request through a multipart form
-                        files = {'file': open(file_path, 'rb')}
+            for file_path in files_to_attach:
+                try:
+                    # Open the file in binary mode and include it in the POST request through a multipart form
+                    with open(file_path, 'rb') as file:
                         media_res = await client.post(
                             f"{self.instance_url}/api/v2/media",
                             headers=self.headers,
-                            files=files
+                            files={'file': file}
                         )
-                        if media_res.status_code in [200, 202]:
-                            media_ids.append(media_res.json().get("id"))
-                    except Exception as e:
-                        # Continue posting text even if a single media upload fails
-                        pass
+                    if media_res.status_code in [200, 202]:
+                        media_ids.append(media_res.json().get("id"))
+                except Exception as e:
+                    # Continue posting text even if a single media upload fails
+                    pass
 
             # Step 2: Post the actual status
             payload = {"status": formatted_content}

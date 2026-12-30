@@ -26,5 +26,7 @@ jobs:
           python-version: "3.13"
       - name: Every Python file compiles
         run: python -m compileall -q app tests .github/scripts
+      - name: Attached files come from the media folder
+        run: python -m unittest tests.test_media_files
       - name: Check ROADMAP.md and TODO.md
         run: python .github/scripts/check_roadmap.py

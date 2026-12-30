@@ -1,5 +1,4 @@
 ![Security](https://img.shields.io/badge/Security-Hardened-success)
-![Status](https://img.shields.io/badge/Audit-Passed-blue)
 
 # Security Policy
 

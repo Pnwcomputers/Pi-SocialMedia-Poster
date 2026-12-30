@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     app_host: Optional[str] = None
     app_port: Optional[str] = None
     dry_run: Optional[str] = None
+    media_upload_dir: str = "media/uploads"
     mastodon_instance_url: Optional[str] = None
     linkedin_redirect_uri: Optional[str] = None
     dashboard_username: Optional[str] = None
